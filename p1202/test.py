@@ -1,17 +1,21 @@
 from urllib.parse import urlparse
 from pathlib import Path
 
+LAB_DIR = Path(__file__).resolve().parent
+print(LAB_DIR)
+# C:\workspace\aix_openai\p1202\1.jpg
 
 
+# cleaned_url = 'https://www.naver.com/1.jpg?id=aaa&pw=1111'
+# parsed = urlparse(cleaned_url)
+
+# print(parsed)
+# ParseResult(
+# scheme='https', 
+# netloc='www.naver.com', 
+# path='/1.jpg', params='', query='id=aaa&pw=1111', fragment='')
 
 
-
-
-
-#cleaned_url = 'https://www.naver.com/1.jpg?id=aaa&pw=1111'
-#parsed = urlparse(cleaned_url)
-
-#print(parsed)
 
 
 

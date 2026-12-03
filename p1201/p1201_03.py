@@ -230,6 +230,3 @@ print()
 print('[ 두번째 요청 캐시 사용량 ]')
 print(f'캐시 읽기 토큰 : {second_cached_tokens}')
 print(f'캐시 쓰기 토큰 : {second_cache_write_tokens}')
-
-
-

@@ -22,7 +22,7 @@ client = OpenAI(api_key=api_key)
 model = 'gpt-5.6'
 allowed_efforts = {'low','medium','high'} # 이미지품질
 allowed_details = {'auto','low','high','original'} # 이미지분석난이도
-max_image_bytes = 10*1024*1024  # 업로드 이미지 크기 10MB
+max_image_bytes = 10*1024*1024  # 업로드 이미지 크기 10MB 
 
 system_instructions = (
     "당신은 중고등학교 과학 관찰 활동을 돕는 조교입니다. "
@@ -53,7 +53,7 @@ def validate_options(effort:str,detail:str) -> tuple[str,str]:
     if normalized_detail not in allowed_details:
         raise ValueError("'auto','low','high','original' 중에 선택해 주세요. ")
 
-    return normalized_effort, normalized_detail
+    return normalized_effort, normalized_detail 
 
 #-------------------------------------------------------------------
 
@@ -92,8 +92,8 @@ def analyze_image(image_source:str,effort:str,detail:str) -> tuple[str,float,int
         store = False
     )
 
-    # 종료시간 - 시작시간
-    elapsed = time.perf_counter() - started_at
+    # 종료시간 - 시작시간 
+    elapsed = time.perf_counter() - started_at    
 
     # 정상종료가 되지 않았으면 에러처리
     if response.status != 'completed':
@@ -192,7 +192,7 @@ def main() -> None:
             # base64 변경
             image_source = to_data_url(image_path)
         else:
-            raise ValueError('입력방식은 url 또는 file 만 가능합니다.')
+            raise ValueError('입력방식은 url 또는 file 만 가능합니다.')    
 
         # 모델 전달 - openai 데이터 전달 / 분석결과,경과시간,사용토큰수
         result,elapsed,reasoning_tokens = analyze_image(
@@ -201,7 +201,7 @@ def main() -> None:
             detail = detail,
         )
 
-        # 출력부분
+        # 출력부분 
         print()
         print('[ 분석결과 ]')
         print(result)
@@ -218,11 +218,9 @@ def main() -> None:
         print(f'에러코드 : {e}')
 
 # 현재파일에서 시작하면 처음으로 main() 함수를 바로 시작해 줌.
-# 실행한 위치의 이름이  __name__이면 main() 실행함.
+# 실행한 위치의 이름이 __main__이면 main() 실행함.
 if __name__ == '__main__':
     main()
-
-
 
 
 
